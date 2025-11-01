@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stark.duck.controllers.ReportController" style="-fx-background-color: #2c3e50;">
+    <!-- Top Section - Header -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="RELATÓRIOS E ESTATÍSTICAS" style="-fx-text-fill: #ecf0f1; -fx-font-size: 20px; -fx-font-weight: bold;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#exportarRelatorio" text="Exportar" mnemonicParsing="false" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 35;" />
+                <Button onAction="#imprimirRelatorio" text="Imprimir" mnemonicParsing="false" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 35;" />
+            </HBox>
+
+            <!-- Filtros -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Período:" style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold;" />
+                <ComboBox fx:id="comboPeriodo" style="-fx-background-radius: 5; -fx-pref-height: 30; -fx-pref-width: 120;" promptText="Selecionar" />
+
+                <Label text="De:" style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold; -fx-padding: 0 0 0 20;" />
+                <DatePicker fx:id="datePickerInicio" style="-fx-background-radius: 5; -fx-pref-height: 30; -fx-pref-width: 130;" />
+
+                <Label text="Até:" style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold;" />
+                <DatePicker fx:id="datePickerFim" style="-fx-background-radius: 5; -fx-pref-height: 30; -fx-pref-width: 130;" />
+
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#aplicarFiltros" text="Aplicar Filtros" mnemonicParsing="false" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 30;" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center Section - Reports Content -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: #2c3e50;">
+            <!-- Aba Resumo Geral -->
+            <Tab text="Resumo Geral">
+                <ScrollPane fitToWidth="true" style="-fx-background: #2c3e50;">
+                    <VBox spacing="20" style="-fx-padding: 20;">
+                        <!-- Cards de Estatísticas -->
+                        <HBox spacing="15" alignment="CENTER">
+                            <VBox spacing="5" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 20; -fx-pref-width: 180;">
+                                <Label text="Total em Estoque" style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;" />
+                                <Label fx:id="labelTotalEstoque" text="R$ 245.680,00" style="-fx-text-fill: #27ae60; -fx-font-size: 18px; -fx-font-weight: bold;" />
+                                <Label text="+5.2% vs mês anterior" style="-fx-text-fill: #27ae60; -fx-font-size: 11px;" />
+                            </VBox>
+
+                            <VBox spacing="5" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 20; -fx-pref-width: 180;">
+                                <Label text="Produtos em Estoque" style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;" />
+                                <Label fx:id="labelTotalProdutos" text="1.247" style="-fx-text-fill: #3498db; -fx-font-size: 18px; -fx-font-weight: bold;" />
+                                <Label text="+12 novos este mês" style="-fx-text-fill: #3498db; -fx-font-size: 11px;" />
+                            </VBox>
+
+                            <VBox spacing="5" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 20; -fx-pref-width: 180;">
+                                <Label text="Itens com Estoque Baixo" style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;" />
+                                <Label fx:id="labelEstoqueBaixo" text="23" style="-fx-text-fill: #e67e22; -fx-font-size: 18px; -fx-font-weight: bold;" />
+                                <Label text="Necessitam reposição" style="-fx-text-fill: #e67e22; -fx-font-size: 11px;" />
+                            </VBox>
+
+                            <VBox spacing="5" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 20; -fx-pref-width: 180;">
+                                <Label text="Valor Médio por Item" style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;" />
+                                <Label fx:id="labelValorMedio" text="R$ 197,05" style="-fx-text-fill: #9b59b6; -fx-font-size: 18px; -fx-font-weight: bold;" />
+                                <Label text="Estável" style="-fx-text-fill: #9b59b6; -fx-font-size: 11px;" />
+                            </VBox>
+                        </HBox>
+
+                        <!-- Gráficos -->
+                        <HBox spacing="15">
+                            <VBox spacing="10" style="-fx-pref-width: 380;">
+                                <Label text="MOVIMENTAÇÃO DE ESTOQUE - ÚLTIMOS 6 MESES" style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold;" />
+                                <LineChart fx:id="graficoMovimentacao" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 10; -fx-pref-height: 300;">
+                                    <xAxis>
+                                        <CategoryAxis label="Meses" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Quantidade" />
+                                    </yAxis>
+                                </LineChart>
+                            </VBox>
+
+                            <VBox spacing="10" style="-fx-pref-width: 380;">
+                                <Label text="DISTRIBUIÇÃO POR CATEGORIA" style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold;" />
+                                <PieChart fx:id="graficoCategorias" style="-fx-background-color: #34495e; -fx-background-radius: 10; -fx-padding: 10; -fx-pref-height: 300;" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- Aba Estoque Baixo -->
+            <Tab text="Estoque Baixo">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <Label text="PRODUTOS COM ESTOQUE ABAIXO DO MÍNIMO" style="-fx-text-fill: #e74c3c; -fx-font-size: 16px; -fx-font-weight: bold;" />
+
+                    <TableView fx:id="tabelaEstoqueBaixo" prefHeight="400.0" style="-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7;">
+                        <columns>
+                            <TableColumn prefWidth="80.0" text="ID" />
+                            <TableColumn prefWidth="200.0" text="Nome do Produto" />
+                            <TableColumn prefWidth="120.0" text="Categoria" />
+                            <TableColumn prefWidth="100.0" text="Estoque Atual" />
+                            <TableColumn prefWidth="100.0" text="Estoque Mínimo" />
+                            <TableColumn prefWidth="100.0" text="Déficit" />
+                            <TableColumn prefWidth="100.0" text="Ações" />
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button onAction="#gerarPedidoCompra" text="Gerar Pedido de Compra" mnemonicParsing="false" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 35;" />
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- Aba Movimentações -->
+            <Tab text="Movimentações">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="RELATÓRIO DE MOVIMENTAÇÕES" style="-fx-text-fill: #ecf0f1; -fx-font-size: 16px; -fx-font-weight: bold;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="comboTipoMovimento" style="-fx-background-radius: 5; -fx-pref-height: 30; -fx-pref-width: 150;" promptText="Tipo de Movimento" />
+                    </HBox>
+
+                    <TableView fx:id="tabelaMovimentacoes" prefHeight="400.0" style="-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7;">
+                        <columns>
+                            <TableColumn prefWidth="100.0" text="Data" />
+                            <TableColumn prefWidth="80.0" text="ID" />
+                            <TableColumn prefWidth="200.0" text="Produto" />
+                            <TableColumn prefWidth="120.0" text="Tipo" />
+                            <TableColumn prefWidth="100.0" text="Quantidade" />
+                            <TableColumn prefWidth="120.0" text="Usuário" />
+                            <TableColumn prefWidth="150.0" text="Observações" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <!-- Bottom Section - Status -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #34495e; -fx-padding: 8;">
+            <Label text="Relatório gerado em:" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;" />
+            <Label fx:id="labelDataGeracao" text="--/--/---- --:--" style="-fx-text-fill: #ecf0f1;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="labelPeriodo" text="Período: --/--/---- - --/--/----" style="-fx-text-fill: #bdc3c7;" />
+        </HBox>
+    </bottom>
+</BorderPane>
