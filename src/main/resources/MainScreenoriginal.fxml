@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="601.0" prefWidth="798.0" style="-fx-background-color: #2c3e50;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stark.duck.controllers.MainController">
+    <!-- Top Section - Search Bar -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15;">
+           <children>
+               <HBox alignment="CENTER_LEFT" spacing="10">
+                  <children>
+                      <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 20px; -fx-font-weight: bold;" text="Duck Manager" />
+                      <Region HBox.hgrow="ALWAYS" />
+                      <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Novo Produto" />
+                  <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Editar Produto" />
+                  <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Remover Produto" />
+                      <Button mnemonicParsing="false" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Relatórios" />
+                  </children>
+               </HBox>
+               <HBox alignment="CENTER" spacing="10">
+                  <children>
+                      <TextField fx:id="campoPesquisa" prefHeight="35.0" promptText="Pesquisar Produtos..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-font-size: 14px; -fx-background-color: #ecf0f1;" HBox.hgrow="ALWAYS" />
+                      <Button mnemonicParsing="false" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 35; -fx-pref-width: 100;" text="Pesquisar" />
+                      <Button mnemonicParsing="false" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-height: 35; -fx-pref-width: 80;" text="Filtros" />
+                  </children>
+               </HBox>
+           </children>
+        </VBox>
+    </top>
+
+    <!-- Center Section - Table -->
+    <center>
+        <VBox prefHeight="576.0" prefWidth="931.0" spacing="10" style="-fx-padding: 15;">
+           <children>
+               <!-- Table Header -->
+               <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #34495e; -fx-background-radius: 5 5 0 0; -fx-padding: 10;">
+                  <children>
+                      <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 16px; -fx-font-weight: bold;" text="PRODUTOS EM ESTOQUE" />
+                      <Region HBox.hgrow="ALWAYS" />
+                      <Label fx:id="labelTotalItens" style="-fx-text-fill: #bdc3c7; -fx-font-size: 14px;" text="Total: 0 itens" />
+                  </children>
+               </HBox>
+   
+               <!-- Table -->
+               <TableView fx:id="tabelaProdutos" layoutX="9.0" layoutY="86.0" prefHeight="659.0" prefWidth="1065.0" style="-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7; -fx-border-radius: 0 0 5 5;">
+                   <columns>
+                       <TableColumn fx:id="colInput" prefWidth="120.0" text="ENTRADA(QTD)" />
+                       <TableColumn fx:id="colOutput" prefWidth="120.0" text="SAÍDA(QTD)" />
+                       <TableColumn fx:id="colName" prefWidth="280.0" text="NOME DO PRODUTO" />
+                       <TableColumn fx:id="colPrice" minWidth="0.0" prefWidth="100.0" text="PREÇO (R$)" />
+                       <TableColumn fx:id="colQuantity" minWidth="0.0" prefWidth="80.0" text="QTD" />
+                       <TableColumn fx:id="colId" minWidth="0.0" prefWidth="80.0" text="ID" />
+                   </columns>
+               </TableView>
+   
+               <!-- Pagination Controls -->
+               <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10 0 0 0;">
+      <children>
+                      <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="129.0" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" text="Anterior" />
+                      <Label fx:id="labelPagina" prefHeight="17.0" prefWidth="87.0" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" text="Página 1 de 1" />
+                      <Button mnemonicParsing="false" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" text="Próxima" />
+      </children>
+               </HBox>
+           </children>
+        </VBox>
+    </center>
+
+    <!-- Bottom Section - Status Bar -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" prefHeight="4.0" prefWidth="810.0" spacing="10" style="-fx-background-color: #34495e; -fx-padding: 8;">
+           <children>
+               <Label style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;" text="Status:" />
+               <Label fx:id="labelStatus" style="-fx-text-fill: #ecf0f1;" text="Sistema operacional" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label fx:id="labelAtualizacao" style="-fx-text-fill: #bdc3c7;" text="Última atualização: --/--/---- --:--" />
+           </children>
+        </HBox>
+    </bottom>
+</BorderPane>
