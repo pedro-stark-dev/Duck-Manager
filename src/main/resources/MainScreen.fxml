@@ -15,8 +15,8 @@
                         <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 20px; -fx-font-weight: bold;" text="Duck Manager" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Novo Produto" />
-                        <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Editar Produto" />
-                        <Button mnemonicParsing="false" onAction="#openNewProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Remover Produto" />
+                        <Button mnemonicParsing="false" onAction="#openEditProduct" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Editar Produto" />
+                        <Button mnemonicParsing="false" onAction="#removeProducts" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Remover Produto" />
                         <Button mnemonicParsing="false" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Relatórios" />
                     </children>
                 </HBox>

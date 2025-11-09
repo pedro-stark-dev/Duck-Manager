@@ -12,7 +12,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
         Database.createTable();
         Parent root = FXMLLoader.load(getClass().getResource("/MainScreen.fxml"));
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1600, 900);
         stage.setScene(scene);
         stage.setTitle("");
         stage.show();
